@@ -1,0 +1,18 @@
+[Unit]
+Description={{SERVICE_DESCRIPTION}}
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User={{USER}}
+WorkingDirectory={{WORK_DIR}}
+Environment=PATH={{BUN_PATH}}:/usr/local/bin:/usr/bin:/bin
+Environment=HOME={{HOME_DIR}}
+ExecStart={{LAUNCHER_PATH}}
+ExecStop=/usr/bin/tmux kill-session -t {{TMUX_SESSION}}
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
