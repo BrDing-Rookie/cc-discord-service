@@ -1,0 +1,18 @@
+[Unit]
+Description=Claude Code - 燕云小龙虾 Discord Channel
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/openclaw-maintenance
+Environment=PATH=/home/ubuntu/.bun/bin:/usr/local/bin:/usr/bin:/bin
+Environment=HOME=/home/ubuntu
+ExecStart=/home/ubuntu/openclaw-maintenance/scripts/claude-tmux-launcher.sh
+ExecStop=/usr/bin/tmux kill-session -t openclaw-repairman
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
